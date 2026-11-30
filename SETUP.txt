@@ -1,0 +1,16 @@
+THE LOVE SCANDAL — manual email edition
+1. Create a Supabase project, go to SQL Editor, New query, paste schema.sql, Run.
+2. Create a private GitHub repository and upload the contents of this folder (not a zip inside it). Do not commit passwords or secrets.
+3. Vercel: Add New > Project > import repository; Framework Preset Other; output directory public; deploy. Use the resulting HTTPS URL for SITE_URL. Add the following Environment Variables in project Settings (Production):
+SUPABASE_URL = project URL
+SUPABASE_SECRET_KEY = server-only secret key or legacy service_role key
+ADMIN_USERNAME = ahmed osama
+ADMIN_PASSWORD = choose a strong, unique password (do not use the public demo password)
+SESSION_SECRET = a random secret of at least 32 characters (password manager)
+SITE_URL = https://your-project.vercel.app (no trailing slash)
+GMAIL_USER = dedicated sender Gmail address
+GMAIL_APP_PASSWORD = Google App Password, not Google account password; 2-Step Verification required
+TEST_EMAIL = ao8151433@gmail.com
+4. Redeploy after setting environment variables. Open the public site; submit your own name/email, and a sample letter. Then open /#admin and sign in. Preview email > Send test email, check inbox and spam. Test one real subscription and unsubscribe. Only then share the public link.
+5. Choose reminder edition and Send reminder now. Confirmation prompts before actual send. One send per email per edition, accepted and in-progress rows skipped. Failed rows can be retried. Up to 40 attempts per request; if remaining recipients exist, press again. Pending 'sending' rows after interrupted requests need manual reconciliation before retrying to avoid duplicate mail. SMTP accepted is not confirmed inbox delivery. Gmail quotas and anti-spam apply.
+Manual sends only in this version: automatic schedules are not enabled. Guests do not need an account; the opt-in form is not proof of email ownership. Public form submissions are rate-limited, not CAPTCHA protected. Before making the link broadly public consider adding CAPTCHA or email confirmation to deter abusive subscriptions. Data is protected by server-only keys and RLS, and admin cookie is HttpOnly. Use the same canonical SITE_URL for all actions. No live environment or end-to-end SMTP test was performed by the code author.

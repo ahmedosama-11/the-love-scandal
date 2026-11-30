@@ -1,0 +1,1 @@
+{"name":"love-scandal","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"@supabase/supabase-js":"^2.89.0","nodemailer":"^7.0.11"}}
